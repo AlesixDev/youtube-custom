@@ -1,0 +1,127 @@
+ytd-mini-guide-renderer {
+  display: none !important;
+}
+
+ytd-app {
+  --ytd-mini-guide-width: 0px !important;
+}
+
+ytd-app[mini-guide-visible] ytd-page-manager {
+  margin-left: 0 !important;
+}
+
+#voice-search-button,
+ytd-notification-topbar-button-renderer,
+ytd-masthead #buttons > ytd-button-renderer:not(:has(a[href*="ServiceLogin"])),
+ytd-masthead #buttons > :has(button[aria-label="Create"], button[aria-label="Crear"]) {
+  display: none !important;
+}
+
+ytd-browse[page-subtype="home"] ytd-feed-filter-chip-bar-renderer,
+ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > #header {
+  display: none !important;
+}
+
+ytd-app:has(ytd-browse[page-subtype="home"]:not([hidden])) #frosted-glass.with-chipbar {
+  height: 56px !important;
+}
+
+ytd-browse:not([page-subtype="channels"]) ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+ytd-browse:not([page-subtype="channels"]) ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+:is(ytd-search, ytd-watch-flexy) :is(
+  ytd-reel-shelf-renderer,
+  grid-shelf-view-model:has(a[href^="/shorts/"]),
+  ytd-video-renderer:has(a[href^="/shorts/"]),
+  ytd-compact-video-renderer:has(a[href^="/shorts/"]),
+  yt-lockup-view-model:has(a[href^="/shorts/"])
+) {
+  display: none !important;
+}
+
+ytd-watch-metadata #top-level-buttons-computed > yt-button-view-model:not(:has(button[aria-label^="Save"], button[aria-label^="Guardar"])),
+ytd-watch-metadata #flexible-item-buttons > :not(:has(button[aria-label^="Save"], button[aria-label^="Guardar"])),
+ytd-watch-metadata #sponsor-button {
+  display: none !important;
+}
+
+ytd-watch-metadata #actions button:is([aria-label^="Save"], [aria-label^="Guardar"]) {
+  width: 36px !important;
+  padding: 0 !important;
+}
+
+ytd-watch-metadata #actions button:is([aria-label^="Save"], [aria-label^="Guardar"]) > :is(.yt-spec-button-shape-next__button-text-content, .ytSpecButtonShapeNextButtonTextContent) {
+  display: none !important;
+}
+
+ytd-watch-metadata #actions button:is([aria-label^="Save"], [aria-label^="Guardar"]) > :is(.yt-spec-button-shape-next__icon, .ytSpecButtonShapeNextIcon) {
+  margin: 0 !important;
+}
+
+ytd-watch-flexy #secondary yt-related-chip-cloud-renderer,
+ytd-watch-flexy #secondary yt-chip-cloud-renderer {
+  display: none !important;
+}
+
+ytd-rich-grid-renderer {
+  --ytd-rich-grid-items-per-row: 3 !important;
+  --ytd-rich-grid-item-margin: 28px !important;
+  --ytd-rich-grid-row-margin: 36px !important;
+}
+
+@media (max-width: 900px) {
+  ytd-rich-grid-renderer {
+    --ytd-rich-grid-items-per-row: 2 !important;
+  }
+}
+
+ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > #contents {
+  box-sizing: border-box !important;
+  padding: 16px 48px 0 !important;
+}
+
+yt-thumbnail-view-model,
+ytd-thumbnail a.ytd-thumbnail,
+#description.ytd-watch-metadata,
+ytd-watch-flexy:not([theater]):not([fullscreen]) #ytd-player {
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.yc-ready tp-yt-app-drawer#guide #contentContainer {
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.3s !important;
+  }
+
+  html.yc-ready tp-yt-app-drawer#guide[opened] #contentContainer {
+    animation: yc-slide-in 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html.yc-ready ytd-page-manager {
+    transition: margin-left 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  ytd-popup-container :is(ytd-menu-popup-renderer, ytd-multi-page-menu-renderer),
+  .ytSearchboxComponentSuggestionsContainer {
+    animation: yc-fade-in 0.18s ease-out;
+  }
+
+  ytd-rich-item-renderer {
+    animation: yc-fade-in 0.35s ease-out;
+  }
+
+  ytd-rich-item-renderer :is(yt-thumbnail-view-model, ytd-thumbnail) {
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  ytd-rich-item-renderer:hover :is(yt-thumbnail-view-model, ytd-thumbnail) {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes yc-slide-in {
+  from { transform: translateX(-100%); }
+}
+
+@keyframes yc-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
