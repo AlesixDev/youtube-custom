@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: npx --yes web-ext@8 lint --ignore-files README.md LICENSE
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: lint
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the tag matches the manifest
+        run: test "v$(jq -r .version manifest.json)" = "$GITHUB_REF_NAME"
+
+      - name: Package
+        run: zip -r "youtube-custom-$GITHUB_REF_NAME.zip" manifest.json content.js style.css icons LICENSE
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" youtube-custom-*.zip --title "$GITHUB_REF_NAME" --generate-notes
