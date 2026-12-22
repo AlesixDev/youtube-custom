@@ -1,0 +1,11 @@
+*.local
+
+dist/
+web-ext-artifacts/
+*.zip
+*.xpi
+
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
